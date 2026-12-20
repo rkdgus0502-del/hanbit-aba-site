@@ -79,7 +79,7 @@
   }
   </script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main-content">본문 바로가기</a>
 
   <header class="site-header">
@@ -127,7 +127,8 @@
   </header>
 
   <main id="main-content">
-    <!-- ============================== HERO ============================== -->
+    <!-- ============================== SLIDE 1 · HERO + STATS ============================== -->
+    <div class="slide slide-hero" id="slide-1" data-slide-title="한빛ABA센터">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -199,9 +200,10 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- ============================== PROGRAM TABS ============================== -->
-    <section class="section" aria-labelledby="program-title">
+    <!-- ============================== SLIDE 2 · PROGRAM TABS ============================== -->
+    <section class="section slide" id="slide-2" data-slide-title="프로그램" aria-labelledby="program-title">
       <div class="container">
         <div class="sec-head sec-head-row reveal">
           <div>
@@ -301,8 +303,8 @@
       </div>
     </section>
 
-    <!-- ============================== CENTER TABS (기반 · 미리보기 · 시설 · 오시는 길) ============================== -->
-    <section class="section section-alt" aria-labelledby="center-title">
+    <!-- ============================== SLIDE 3 · CENTER TABS (기반 · 미리보기 · 시설 · 오시는 길) ============================== -->
+    <section class="section section-alt slide" id="slide-3" data-slide-title="센터 안내" aria-labelledby="center-title">
       <div class="container">
         <div class="sec-head reveal">
           <p class="eyebrow">센터 안내</p>
@@ -499,8 +501,8 @@
       </div>
     </section>
 
-    <!-- ============================== NEWS TABS ============================== -->
-    <section class="section" aria-labelledby="community-title">
+    <!-- ============================== SLIDE 4 · NEWS TABS ============================== -->
+    <section class="section slide" id="slide-4" data-slide-title="소식 · 커뮤니티" aria-labelledby="community-title">
       <div class="container">
         <div class="sec-head reveal">
           <p class="eyebrow">소식 및 커뮤니티</p>
@@ -613,8 +615,8 @@
       </div>
     </section>
 
-    <!-- ============================== FAQ ============================== -->
-    <section class="section section-alt" aria-labelledby="faq-title">
+    <!-- ============================== SLIDE 5 · FAQ ============================== -->
+    <section class="section section-alt slide" id="slide-5" data-slide-title="자주 묻는 질문" aria-labelledby="faq-title">
       <div class="container">
         <div class="sec-head reveal">
           <p class="eyebrow">자주 묻는 질문</p>
@@ -715,8 +717,10 @@
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- ============================== CTA ============================== -->
+  <!-- ============================== SLIDE 6 · CTA + FOOTER ============================== -->
+  <div class="slide slide-cta" id="slide-6" data-slide-title="상담 · 오시는 길">
     <section class="section cta-section" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta-box reveal">
@@ -741,7 +745,6 @@
         </div>
       </div>
     </section>
-  </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -787,6 +790,42 @@
       <p>© 2026 한빛ABA센터 광주남부권센터 (한빛ABA연구소). All rights reserved.</p>
     </div>
   </footer>
+  </div>
+
+  <nav class="slide-nav" aria-label="페이지 섹션 바로가기">
+    <ol class="slide-nav-list">
+      <li>
+        <button type="button" class="slide-dot is-active" data-slide-to="0" aria-label="한빛ABA센터" aria-current="true">
+          <span class="slide-dot-label" aria-hidden="true">한빛ABA센터</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="slide-dot" data-slide-to="1" aria-label="프로그램">
+          <span class="slide-dot-label" aria-hidden="true">프로그램</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="slide-dot" data-slide-to="2" aria-label="센터 안내">
+          <span class="slide-dot-label" aria-hidden="true">센터 안내</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="slide-dot" data-slide-to="3" aria-label="소식 · 커뮤니티">
+          <span class="slide-dot-label" aria-hidden="true">소식 · 커뮤니티</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="slide-dot" data-slide-to="4" aria-label="자주 묻는 질문">
+          <span class="slide-dot-label" aria-hidden="true">자주 묻는 질문</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="slide-dot" data-slide-to="5" aria-label="상담 · 오시는 길">
+          <span class="slide-dot-label" aria-hidden="true">상담 · 오시는 길</span>
+        </button>
+      </li>
+    </ol>
+  </nav>
 
   <div class="mobile-cta-bar" aria-label="모바일 빠른 이동">
     <a class="mobile-cta-btn mobile-cta-outline" href="tel:0622229328" aria-label="전화 상담 062-222-9328">전화 상담</a>
