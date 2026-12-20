@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rkdgus0502-del.github.io/hanbit-aba-site/sitemap.xml
