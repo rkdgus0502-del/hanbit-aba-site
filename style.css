@@ -3428,7 +3428,7 @@ button:focus-visible,
    ===================================================================== */
 
 :root {
-  --slide-header: 64px;
+  --slide-header: 65px;
 }
 
 .slide-nav {
@@ -3436,9 +3436,16 @@ button:focus-visible,
 }
 
 @media (min-width: 1025px) {
+  .page-home .site-header {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+  }
+
   .page-home .site-header .header-inner,
   .page-home .site-header.is-scrolled .header-inner {
-    min-height: var(--slide-header);
+    min-height: 64px;
   }
 
   html {
