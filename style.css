@@ -843,6 +843,15 @@ button:focus-visible,
   gap: 12px;
 }
 
+.bento-hint {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-align: right;
+}
+
 .bento-item {
   position: relative;
   overflow: hidden;
@@ -2511,7 +2520,7 @@ button:focus-visible,
 }
 
 .step-item:first-child::before {
-  left: 0;
+  display: none;
 }
 
 .step-num {
@@ -2900,7 +2909,28 @@ button:focus-visible,
   }
 
   .hero {
-    padding: 30px 0 40px;
+    padding: 24px 0 30px;
+  }
+
+  .page-hero {
+    padding: 26px 0 26px;
+  }
+
+  .page-hero h1 {
+    font-size: 1.85rem;
+    margin-bottom: 10px;
+  }
+
+  .page-hero-desc {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .page-hero-meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 4px 16px;
+    font-size: 0.8rem;
   }
 
   .hero h1 {
@@ -2917,18 +2947,27 @@ button:focus-visible,
   }
 
   .hero-meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
   }
 
   .hero-meta > div {
-    padding: 10px 0;
+    padding: 8px 0;
+  }
+
+  .hero-meta > div:first-child {
+    grid-column: 1 / -1;
   }
 
   .hero-meta > div + div {
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--border);
+  }
+
+  .hero-meta > div:nth-child(3) {
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
   }
 
   .hero-visual {
@@ -2940,12 +2979,12 @@ button:focus-visible,
   }
 
   .hero-frame img {
-    aspect-ratio: 4 / 3.4;
+    aspect-ratio: 4 / 3.05;
   }
 
   .hero-float {
     left: 0;
-    bottom: 40px;
+    bottom: 32px;
     width: 168px;
     padding: 16px 18px 14px;
   }
@@ -2955,10 +2994,10 @@ button:focus-visible,
   }
 
   .hero-badge {
-    top: 16px;
+    top: 14px;
     right: 0;
-    font-size: 0.74rem;
-    padding: 7px 12px;
+    font-size: 0.68rem;
+    padding: 6px 10px;
   }
 
   .hero-caption {
@@ -2984,7 +3023,7 @@ button:focus-visible,
   }
 
   .section {
-    padding: 50px 0;
+    padding: 40px 0;
   }
 
   .sec-head {
@@ -2992,26 +3031,33 @@ button:focus-visible,
   }
 
   .bento {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
     gap: 10px;
-  }
-
-  .b-a,
-  .b-b,
-  .b-c,
-  .b-d,
-  .b-e,
-  .b-f {
-    grid-column: auto;
-    grid-row: auto;
+    margin-inline: -18px;
+    padding: 2px 18px 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
 
   .bento-item {
+    flex: 0 0 76%;
+    min-width: 250px;
+    scroll-snap-align: start;
     padding: 20px 20px;
+  }
+
+  .bento-item h3 {
+    font-size: 1.08rem;
   }
 
   .b-a {
     padding: 22px 20px;
+  }
+
+  .bento-hint {
+    display: block;
   }
 
   .b-a .b-seal {
@@ -3067,15 +3113,25 @@ button:focus-visible,
     grid-template-columns: 1fr;
     min-height: 0;
     padding: 4px 2px 2px;
-    gap: 20px;
+    gap: 14px;
   }
 
   .prog-main {
     padding: 4px 0 0;
   }
 
+  .prog-main p {
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+  }
+
   .prog-points {
-    padding: 22px 20px;
+    padding: 16px 18px;
+  }
+
+  .prog-points li {
+    padding: 7px 0 7px 20px;
+    font-size: 0.9rem;
   }
 
   .center-panel,
@@ -3133,8 +3189,12 @@ button:focus-visible,
   }
 
   .news-body p {
-    -webkit-line-clamp: 2;
-    font-size: 0.86rem;
+    -webkit-line-clamp: 1;
+    font-size: 0.84rem;
+  }
+
+  .news-body h3 {
+    font-size: 0.96rem;
   }
 
   .news-arrow {
@@ -3171,7 +3231,11 @@ button:focus-visible,
   }
 
   .faq-side {
-    padding: 26px 22px;
+    padding: 20px 18px;
+  }
+
+  .faq-side h3 {
+    font-size: 1.18rem;
   }
 
   .cta-section {
@@ -3184,17 +3248,36 @@ button:focus-visible,
     padding: 30px 24px;
   }
 
-  .cta-actions,
   .hero-actions,
   .inline-actions {
     width: 100%;
     flex-direction: column;
   }
 
-  .cta-actions .btn,
   .hero-actions .btn,
   .inline-actions .btn {
     width: 100%;
+  }
+
+  .cta-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cta-actions .btn {
+    width: 100%;
+    padding: 0 10px;
+    font-size: 0.84rem;
+  }
+
+  .cta-actions .btn:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cta-box {
+    padding: 22px 18px;
   }
 
   .profile-facts {
@@ -3254,11 +3337,20 @@ button:focus-visible,
   }
 
   .footer-links {
-    gap: 36px;
+    gap: 32px;
   }
 
   .footer-grid {
-    padding-bottom: 22px;
+    padding-bottom: 18px;
+    gap: 20px;
+  }
+
+  .site-footer {
+    padding: 26px 0 16px;
+  }
+
+  .footer-meta {
+    font-size: 0.8rem;
   }
 
   .mobile-cta-bar {
