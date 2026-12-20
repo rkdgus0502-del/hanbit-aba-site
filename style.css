@@ -134,6 +134,10 @@ button:focus-visible,
   top: 16px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
