@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>preview frame</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #e9e4da; }
+    iframe { display: block; border: 0; background: #faf6ef; margin: 0 auto; }
+    #bar { position: fixed; left: 0; top: 0; z-index: 10; background: #26382c; color: #fff; font: 12px/1.4 monospace; padding: 4px 8px; opacity: .85; }
+  </style>
+</head>
+<body>
+  <div id="bar">preview</div>
+  <iframe id="frame" src="about:blank" width="1440" height="900" scrolling="no" title="preview"></iframe>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var page = params.get("p") || "index.html";
+      var width = parseInt(params.get("w") || "1440", 10);
+      var fixedHeight = parseInt(params.get("h") || "0", 10);
+      var frame = document.getElementById("frame");
+      var bar = document.getElementById("bar");
+      frame.width = String(width);
+      frame.height = String(fixedHeight || 900);
+      bar.textContent = page + " @ " + width + (fixedHeight ? "x" + fixedHeight : " full");
+      window.__preview = { errors: [], ready: false };
+
+      function finalize() {
+        try {
+          var doc = frame.contentDocument;
+          var win = frame.contentWindow;
+          var h = fixedHeight ? fixedHeight : Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+          frame.height = String(h);
+          window.__preview.docHeight = h;
+          window.__preview.innerWidth = win.innerWidth;
+          window.__preview.innerHeight = win.innerHeight;
+          window.__preview.scrollWidth = Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth);
+          window.__preview.title = doc.title;
+          window.__preview.ready = true;
+        } catch (err) {
+          window.__preview.errors.push("harness: " + err);
+        }
+      }
+
+      frame.addEventListener("load", function () {
+        try {
+          var doc = frame.contentDocument;
+          var win = frame.contentWindow;
+          win.addEventListener("error", function (e) { window.__preview.errors.push(String(e.message || e)); });
+          win.addEventListener("unhandledrejection", function (e) { window.__preview.errors.push("rejection: " + e.reason); });
+          // run reveal once full height is known so nothing stays hidden in the full-page capture
+          setTimeout(function () {
+            try {
+              doc.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+              doc.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || ""); });
+            } catch (e) {}
+            finalize();
+          }, 500);
+        } catch (err) {
+          window.__preview.errors.push("harness: " + err);
+        }
+      });
+      frame.src = page + (page.indexOf("?") === -1 ? "?" : "&") + "v=" + Date.now();
+    })();
+  </script>
+</body>
+</html>

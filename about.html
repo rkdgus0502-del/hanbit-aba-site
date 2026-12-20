@@ -9,9 +9,10 @@
     content="한빛ABA센터 광주남부권센터(한빛ABA연구소) 권은애 대표 이력, 대구사이버대·건양사이버대 산학협력 협약 및 주요 외부 연수·보도 내역입니다."
   >
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#fbf7f0">
+  <meta name="theme-color" content="#faf6ef">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="canonical" href="https://rkdgus0502-del.github.io/hanbit-aba-site/about.html">
   <meta property="og:url" content="https://rkdgus0502-del.github.io/hanbit-aba-site/about.html">
@@ -21,19 +22,22 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="센터 소개 | 한빛ABA센터 광주남부권센터">
   <meta property="og:description" content="권은애 대표(연구소장) 약력, 대학 산학협력 협약, 교육지원청·지자체 연수 및 보도 이력 안내.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문 바로가기</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="한빛ABA센터 광주남부권센터 홈">
         <span class="brand-mark" aria-hidden="true">
           <img src="images/logo.png" alt="" width="42" height="42">
         </span>
@@ -66,12 +70,17 @@
           한빛ABA연구소·한빛에이비에이학원과 연계해 유아부터 성인까지 생애 주기 전반에 걸친
           맞춤형 행동 지원을 제공하는 광주 남구 효천지구(임암동) 기반 기관입니다.
         </p>
+        <div class="page-hero-meta">
+          <span><strong>대표 · 연구소장</strong>권은애</span>
+          <span><strong>Since</strong>2011년 개소 · 2026년 15주년</span>
+          <span><strong>협약</strong>대구사이버대 · 건양사이버대</span>
+        </div>
       </div>
     </section>
 
-    <section class="section section-tight" aria-labelledby="about-intro-title">
+    <section class="section" aria-labelledby="about-intro-title">
       <div class="container about-intro">
-        <figure class="about-wordmark">
+        <figure class="about-wordmark reveal">
           <img
             src="images/logo-wordmark.png"
             alt="한빛ABA연구소(Applied Behavior Analysis) 로고"
@@ -80,7 +89,7 @@
             loading="lazy"
           >
         </figure>
-        <div class="about-intro-copy">
+        <div class="about-intro-copy reveal" style="--d: 90ms">
           <p class="eyebrow">센터 소개말</p>
           <h2 id="about-intro-title">아이의 행동을 이해하고, 보호자와 기관이 함께 대응할 수 있도록</h2>
           <p>
@@ -96,49 +105,58 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-tight-top" aria-labelledby="director-title">
       <div class="container">
-        <div class="section-head">
+        <div class="sec-head reveal">
           <p class="eyebrow">대표 · 연구소장</p>
-          <h2>권은애 대표 (연구소장)</h2>
+          <h2 id="director-title">권은애 대표 (연구소장)</h2>
         </div>
 
-        <div class="card-grid card-grid-2">
-          <article class="card">
-            <h3>학력 및 대학 출강</h3>
-            <ul class="clean-list">
-              <li>조선대학교 일반대학원 특수교육학과 정서·행동장애전공 박사수료</li>
-              <li>대구사이버대학교 행동치료학과 강사 (행동재활슈퍼비전·세미나·행동장애학교지원)</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>현장 경력</h3>
-            <ul class="clean-list">
-              <li>발달장애 현장 경력 20여 년</li>
-              <li>ABA 기반 행동 지원 16년 이상</li>
-              <li>2011년 한빛ABA연구소 개소 — 2026년 15주년 (2011.08.20 카페 개설)</li>
-              <li>유아·초등학생부터 성인까지 생애 주기 전반 맞춤형 행동 지원</li>
-            </ul>
-          </article>
+        <div class="profile-card reveal">
+          <div>
+            <p class="eyebrow eyebrow-light">한빛ABA연구소</p>
+            <p class="profile-name" id="director-name">권은애</p>
+            <p class="profile-role">대표 · 연구소장</p>
+            <p class="profile-quote">
+              유아·초등학생부터 성인까지<br>
+              생애 주기 전반 맞춤형 행동 지원을 이어갑니다.
+            </p>
+          </div>
+          <dl class="profile-facts">
+            <div>
+              <dt>학력</dt>
+              <dd>조선대학교 일반대학원 특수교육학과 정서·행동장애전공 박사수료</dd>
+            </div>
+            <div>
+              <dt>대학 출강</dt>
+              <dd>대구사이버대학교 행동치료학과 강사<br>(행동재활슈퍼비전·세미나·행동장애학교지원)</dd>
+            </div>
+            <div>
+              <dt>현장 경력</dt>
+              <dd><strong>발달장애 현장 경력 20여 년</strong><br><strong>ABA 기반 행동 지원 16년 이상</strong></dd>
+            </div>
+            <div>
+              <dt>개소 · 15주년</dt>
+              <dd>2011년 한빛ABA연구소 개소 — 2026년 15주년<br>(2011.08.20 카페 개설)</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" aria-labelledby="partner-title">
       <div class="container">
-        <div class="section-head">
+        <div class="sec-head reveal">
           <p class="eyebrow">산학협력</p>
-          <h2>대학 협약 기관</h2>
+          <h2 id="partner-title">대학 협약 기관</h2>
         </div>
-
-        <div class="card-grid card-grid-2">
-          <article class="card card-outline">
+        <div class="partner-grid">
+          <article class="partner-card reveal">
             <span class="badge">산학협력 협약</span>
             <h3>대구사이버대학교</h3>
             <p>협약 명칭: 한빛 ABA연구소</p>
           </article>
-          <article class="card card-outline">
+          <article class="partner-card reveal" style="--d: 80ms">
             <span class="badge">산학협력 협약</span>
             <h3>건양사이버대학교</h3>
             <p>협약 명칭: 한빛ABA연구소 · 한빛에이비에이학원</p>
@@ -147,137 +165,196 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" aria-labelledby="history-title">
       <div class="container">
-        <div class="section-head">
+        <div class="sec-head reveal">
           <p class="eyebrow">연수 · 특강 · 언론 보도</p>
-          <h2>주요 대외 활동 이력</h2>
-          <p class="section-sub">공개된 교육지원청·지자체 연수 및 언론 인터뷰 기준 주요 내역입니다.</p>
+          <h2 id="history-title">주요 대외 활동 이력</h2>
+          <p class="sec-sub">공개된 교육지원청·지자체 연수 및 언론 인터뷰 기준 주요 내역입니다.</p>
         </div>
 
-        <ul class="history-list">
-          <li>
-            <span class="history-date">2026.12</span>
-            <div>
-              <strong>진도교육지원청 연수</strong>
-              <p>‘성장기 학생 정서행동장애 및 ADHD’ 주제 강의 진행 (2026.11.30)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.09</span>
-            <div>
-              <strong>구례 용방초등학교 교직원 연수</strong>
-              <p>‘한 학생을 위한 학교의 행동지원’ — 전 교직원이 함께 모여 학교에서 적용할 수 있는 지원 방법을 논의 (2026.09.15)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.09</span>
-            <div>
-              <strong>광양교육지원청 연수</strong>
-              <p>‘2026 장애학생 행동중재 역량강화 연수’ — ‘사례를 통한 행동중재지원과 교사의 심리적 회복’ (2026.09.09)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.08</span>
-            <div>
-              <strong>한빛ABA연구소 15주년</strong>
-              <p>2011년 8월 20일 카페 개설로 시작해 2026년 만 15년. 현재 ABA 기반 1:1 개별 행동지원, 발달 및 학습행동 지원, 의사소통과 사회성 지원, 보호자 상담 및 부모교육, 무발화 아동 구강훈련프로그램을 진행합니다.</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.07</span>
-            <div>
-              <strong>전남행동중재연구회 연수</strong>
-              <p>‘학생의 변화를 이끄는 개별 중재와 집단 중재’ — 장학사·특수교사 및 특수교육지원센터 관계자 등 112명 대상 (2026.07.28)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.07</span>
-            <div>
-              <strong>‘발달장애인과 함께하는 교회’ 특강</strong>
-              <p>실전 사례 중심의 양육·교육훈련 안내 (2026.07.18)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.06</span>
-            <div>
-              <strong>베스트타임즈 인터뷰 보도</strong>
-              <p>‘한빛ABA연구소, 생애 주기 전반에 걸친 맞춤형 행동 지원 제공’ (2026.06.02)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2026.05</span>
-            <div>
-              <strong>제주 최중증발달장애인 통합돌봄서비스 종사자 교육</strong>
-              <p>한국장애인개발원 주최 기초교육(2026.05.11) 및 심화교육(2026.06.17) — 도전행동 전략·도전행동지원계획 진행</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2025.08</span>
-            <div>
-              <strong>전국장애인부모연대 주간활동서비스제공기관협의회 호남권역 교육</strong>
-              <p>‘발달장애인 행동지원의 원칙’ — 주간활동서비스 제공인력 대상 (2025.08.29)</p>
-            </div>
-          </li>
-          <li>
-            <span class="history-date">2025.07</span>
-            <div>
-              <strong>여수시 사회복지사 역량 강화 교육</strong>
-              <p>발달장애인 긍정행동지원(도전행동중재) — 2025.07.10~09.30 총 30시간 진행</p>
-            </div>
-          </li>
-        </ul>
+        <div class="tabs reveal" data-tabs>
+          <div class="tablist tablist--3" role="tablist" aria-label="대외 활동 이력 분류">
+            <button class="tab" role="tab" type="button" id="about-hist-tab-1" aria-controls="about-hist-panel-1" aria-selected="true">
+              <span class="tab-num" aria-hidden="true">04</span>교육청·학교 연수
+            </button>
+            <button class="tab" role="tab" type="button" id="about-hist-tab-2" aria-controls="about-hist-panel-2" aria-selected="false" tabindex="-1">
+              <span class="tab-num" aria-hidden="true">04</span>복지·돌봄·지역 연수
+            </button>
+            <button class="tab" role="tab" type="button" id="about-hist-tab-3" aria-controls="about-hist-panel-3" aria-selected="false" tabindex="-1">
+              <span class="tab-num" aria-hidden="true">02</span>소식·언론
+            </button>
+          </div>
+
+          <div class="tabpanel index-panel is-active" role="tabpanel" id="about-hist-panel-1" aria-labelledby="about-hist-tab-1" tabindex="0">
+            <ul class="history-list">
+              <li>
+                <span class="history-date">2026.12</span>
+                <div>
+                  <strong>진도교육지원청 연수</strong>
+                  <p>‘성장기 학생 정서행동장애 및 ADHD’ 주제 강의 진행 (2026.11.30)</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2026.09</span>
+                <div>
+                  <strong>구례 용방초등학교 교직원 연수</strong>
+                  <p>‘한 학생을 위한 학교의 행동지원’ — 전 교직원이 함께 모여 학교에서 적용할 수 있는 지원 방법을 논의 (2026.09.15)</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2026.09</span>
+                <div>
+                  <strong>광양교육지원청 연수</strong>
+                  <p>‘2026 장애학생 행동중재 역량강화 연수’ — ‘사례를 통한 행동중재지원과 교사의 심리적 회복’ (2026.09.09)</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2026.07</span>
+                <div>
+                  <strong>전남행동중재연구회 연수</strong>
+                  <p>‘학생의 변화를 이끄는 개별 중재와 집단 중재’ — 장학사·특수교사 및 특수교육지원센터 관계자 등 112명 대상 (2026.07.28)</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tabpanel index-panel" role="tabpanel" id="about-hist-panel-2" aria-labelledby="about-hist-tab-2" tabindex="0" hidden>
+            <ul class="history-list">
+              <li>
+                <span class="history-date">2026.07</span>
+                <div>
+                  <strong>‘발달장애인과 함께하는 교회’ 특강</strong>
+                  <p>실전 사례 중심의 양육·교육훈련 안내 (2026.07.18)</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2026.05</span>
+                <div>
+                  <strong>제주 최중증발달장애인 통합돌봄서비스 종사자 교육</strong>
+                  <p>한국장애인개발원 주최 기초교육(2026.05.11) 및 심화교육(2026.06.17) — 도전행동 전략·도전행동지원계획 진행</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2025.08</span>
+                <div>
+                  <strong>전국장애인부모연대 주간활동서비스제공기관협의회 호남권역 교육</strong>
+                  <p>‘발달장애인 행동지원의 원칙’ — 주간활동서비스 제공인력 대상 (2025.08.29)</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2025.07</span>
+                <div>
+                  <strong>여수시 사회복지사 역량 강화 교육</strong>
+                  <p>발달장애인 긍정행동지원(도전행동중재) — 2025.07.10~09.30 총 30시간 진행</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tabpanel index-panel" role="tabpanel" id="about-hist-panel-3" aria-labelledby="about-hist-tab-3" tabindex="0" hidden>
+            <ul class="history-list">
+              <li>
+                <span class="history-date">2026.08</span>
+                <div>
+                  <strong>한빛ABA연구소 15주년</strong>
+                  <p>2011년 8월 20일 카페 개설로 시작해 2026년 만 15년. 현재 ABA 기반 1:1 개별 행동지원, 발달 및 학습행동 지원, 의사소통과 사회성 지원, 보호자 상담 및 부모교육, 무발화 아동 구강훈련프로그램을 진행합니다.</p>
+                </div>
+              </li>
+              <li>
+                <span class="history-date">2026.06</span>
+                <div>
+                  <strong>베스트타임즈 인터뷰 보도</strong>
+                  <p>‘한빛ABA연구소, 생애 주기 전반에 걸친 맞춤형 행동 지원 제공’ (2026.06.02)</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section section-alt" aria-labelledby="consulting-title">
       <div class="container">
-        <div class="section-head">
+        <div class="sec-head reveal">
           <p class="eyebrow">컨설팅 · 연수</p>
           <h2 id="consulting-title">학교·기관 행동지원 컨설팅과 연수</h2>
-          <p class="section-sub">
+          <p class="sec-sub">
             교육청과 복지·교육 기관을 대상으로 도전행동 중재와 긍정적 행동지원(PBS) 컨설팅·교육·자문을 진행하고 있습니다.
           </p>
         </div>
 
-        <div class="card-grid card-grid-2">
-          <article class="card card-outline">
-            <span class="badge">교육청 연계</span>
-            <h3>학교 행동중재 컨설팅</h3>
-            <ul class="clean-list">
-              <li>전남광주통합특별시 교육청(전남) 연계 학교 행동중재 컨설팅 — 영암·순천·구례·담양·진도, 함평</li>
-              <li>광주광역시 교육청 및 서부·동부 교육지원청 행동지원 컨설팅</li>
-              <li>광주 선광학교·선우학교·선명학교·선예학교, 나주 이화학교</li>
-              <li>담양·완도·고흥·보성·함평 교육지원청 특수교육지원센터 행동중재 컨설팅</li>
-            </ul>
-          </article>
+        <div class="tabs reveal" data-tabs>
+          <div class="tablist" role="tablist" aria-label="컨설팅 분야">
+            <button class="tab" role="tab" type="button" id="about-consult-tab-1" aria-controls="about-consult-panel-1" aria-selected="true">
+              <span class="tab-num" aria-hidden="true">01</span>학교 행동중재 컨설팅
+            </button>
+            <button class="tab" role="tab" type="button" id="about-consult-tab-2" aria-controls="about-consult-panel-2" aria-selected="false" tabindex="-1">
+              <span class="tab-num" aria-hidden="true">02</span>도전행동·긍정행동지원 컨설팅
+            </button>
+          </div>
 
-          <article class="card card-outline">
-            <span class="badge">복지 · 돌봄 기관</span>
-            <h3>도전행동 중재 · 긍정적 행동지원 컨설팅</h3>
-            <ul class="clean-list">
-              <li>광주광역시 시립장애인종합복지관 · 서구장애인복지관 · 광산구장애인복지관 · 엠마우스복지관</li>
-              <li>한국장애인개발원(광주발달장애인지원센터) 최중증발달장애인 행동증진 모델 개발사업</li>
-              <li>울산광역시 장애인종합복지관·발달장애성인평생교육센터, 대전광역시 성인발달장애인 도전적행동지원</li>
-              <li>여수시 주간보호시설 및 장애통합어린이집</li>
-            </ul>
-          </article>
+          <div class="tabpanel index-panel is-active" role="tabpanel" id="about-consult-panel-1" aria-labelledby="about-consult-tab-1" tabindex="0">
+            <div class="consult-grid">
+              <article class="consult-box">
+                <h3>교육청 연계 · 학교 행동중재 컨설팅</h3>
+                <ul class="cred-list">
+                  <li>전남광주통합특별시 교육청(전남) 연계 학교 행동중재 컨설팅 — 영암·순천·구례·담양·진도, 함평</li>
+                  <li>광주광역시 교육청 및 서부·동부 교육지원청 행동지원 컨설팅</li>
+                  <li>광주 선광학교·선우학교·선명학교·선예학교, 나주 이화학교</li>
+                  <li>담양·완도·고흥·보성·함평 교육지원청 특수교육지원센터 행동중재 컨설팅</li>
+                </ul>
+              </article>
+              <article class="consult-box">
+                <h3>주요 지원 대상</h3>
+                <ul class="cred-list">
+                  <li><strong>교육지원청</strong>특수교육지원센터 행동중재 컨설팅</li>
+                  <li><strong>특수학교</strong>광주 선광·선우·선명·선예학교, 나주 이화학교</li>
+                  <li><strong>지역</strong>영암 · 순천 · 구례 · 담양 · 진도 · 함평</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="tabpanel index-panel" role="tabpanel" id="about-consult-panel-2" aria-labelledby="about-consult-tab-2" tabindex="0" hidden>
+            <div class="consult-grid">
+              <article class="consult-box">
+                <h3>도전행동 중재 · 긍정적 행동지원 컨설팅</h3>
+                <ul class="cred-list">
+                  <li>광주광역시 시립장애인종합복지관 · 서구장애인복지관 · 광산구장애인복지관 · 엠마우스복지관</li>
+                  <li>한국장애인개발원(광주발달장애인지원센터) 최중증발달장애인 행동증진 모델 개발사업</li>
+                  <li>울산광역시 장애인종합복지관·발달장애성인평생교육센터, 대전광역시 성인발달장애인 도전적행동지원</li>
+                  <li>여수시 주간보호시설 및 장애통합어린이집</li>
+                </ul>
+              </article>
+              <article class="consult-box">
+                <h3>주요 지원 대상</h3>
+                <ul class="cred-list">
+                  <li><strong>복지관</strong>광주 시립·서구·광산구 장애인복지관, 엠마우스복지관</li>
+                  <li><strong>공공 · 개발원</strong>한국장애인개발원 최중증발달장애인 행동증진 모델 개발사업</li>
+                  <li><strong>지역</strong>울산 · 대전 · 여수 복지·돌봄 기관</li>
+                </ul>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section cta-section" aria-labelledby="about-cta-title">
-      <div class="container cta-box">
-        <div>
-          <p class="eyebrow eyebrow-light">상담 문의</p>
-          <h2 id="about-cta-title">궁금한 점이 있으신가요?</h2>
-          <p class="cta-desc">
-            대표전화 062-222-9328로 전화 상담이 가능하며, 방문 전 상담 일정을 확인해 주세요.
-          </p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-light" href="tel:0622229328">전화 상담 062-222-9328</a>
-          <a class="btn btn-outline-light" href="contact.html">오시는 길 · 상담 안내</a>
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <p class="eyebrow eyebrow-light">상담 문의</p>
+            <h2 id="about-cta-title">궁금한 점이 있으신가요?</h2>
+            <p class="cta-desc">
+              대표전화 062-222-9328로 전화 상담이 가능하며, 방문 전 상담 일정을 확인해 주세요.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-light" href="tel:0622229328">전화 상담 062-222-9328</a>
+            <a class="btn btn-outline-light" href="contact.html">오시는 길 · 상담 안내</a>
+          </div>
         </div>
       </div>
     </section>
@@ -326,36 +403,5 @@
     <a class="mobile-cta-btn mobile-cta-outline" href="tel:0622229328" aria-label="전화 상담 062-222-9328">전화 상담</a>
     <a class="mobile-cta-btn mobile-cta-primary" href="contact.html">오시는 길 · 문의</a>
   </div>
-
-  <script>
-    (function () {
-      const toggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector("#site-nav");
-      if (!toggle || !nav) return;
-      toggle.addEventListener("click", function () {
-        const isOpen = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!isOpen));
-        toggle.setAttribute("aria-label", isOpen ? "메뉴 열기" : "메뉴 닫기");
-        nav.classList.toggle("is-open", !isOpen);
-      });
-
-      nav.addEventListener("click", function (event) {
-        if (event.target.closest("a") && nav.classList.contains("is-open")) {
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.setAttribute("aria-label", "메뉴 열기");
-          nav.classList.remove("is-open");
-        }
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && nav.classList.contains("is-open")) {
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.setAttribute("aria-label", "메뉴 열기");
-          nav.classList.remove("is-open");
-          toggle.focus();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
