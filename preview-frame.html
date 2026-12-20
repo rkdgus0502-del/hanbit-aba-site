@@ -20,9 +20,11 @@
       var v = params.get("v") || String(Date.now());
       var frame = document.getElementById("frame");
       frame.width = String(width);
-      frame.height = String(height);
       frame.style.width = width + "px";
-      frame.style.height = height + "px";
+      if (height) {
+        frame.height = String(height);
+        frame.style.height = height + "px";
+      }
       frame.removeAttribute("src");
       window.__preview = { errors: [], ready: false, frame: frame };
 
@@ -44,7 +46,17 @@
           window.__preview.innerWidth = win.innerWidth;
           window.__preview.innerHeight = win.innerHeight;
           window.__preview.title = doc.title;
-          window.__preview.ready = true;
+          if (!height) {
+            setTimeout(function () {
+              var full = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+              frame.height = String(full);
+              frame.style.height = full + "px";
+              window.__preview.docHeight = full;
+              window.__preview.ready = true;
+            }, 900);
+          } else {
+            window.__preview.ready = true;
+          }
         } catch (err) {
           window.__preview.errors.push("harness: " + err);
         }
