@@ -129,7 +129,7 @@
 
     button.addEventListener("click", function () {
       var isOpen = item.classList.contains("is-open");
-      var list = item.parentElement;
+      var list = item.closest(".faq-list") || item.parentElement;
       // 한 번에 하나만 열리도록 정리
       if (list && !isOpen) {
         Array.prototype.forEach.call(
