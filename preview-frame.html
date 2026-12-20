@@ -17,17 +17,19 @@
       var page = params.get("p") || "index.html";
       var width = parseInt(params.get("w") || "1440", 10);
       var height = parseInt(params.get("h") || "900", 10);
+      var v = params.get("v") || String(Date.now());
       var frame = document.getElementById("frame");
       frame.width = String(width);
       frame.height = String(height);
       frame.style.width = width + "px";
       frame.style.height = height + "px";
+      frame.removeAttribute("src");
       window.__preview = { errors: [], ready: false, frame: frame };
-      frame.addEventListener("load", function () {
+
+      function wire() {
         try {
           var doc = frame.contentDocument;
           var win = frame.contentWindow;
-          // Hide the classic scrollbar so the layout width equals the requested width exactly.
           var style = doc.createElement("style");
           style.textContent = "html{scrollbar-width:none} html::-webkit-scrollbar{display:none}";
           doc.head.appendChild(style);
@@ -46,8 +48,20 @@
         } catch (err) {
           window.__preview.errors.push("harness: " + err);
         }
-      });
-      frame.src = page;
+      }
+
+      fetch(page + "?v=" + encodeURIComponent(v), { cache: "no-store" })
+        .then(function (res) { return res.text(); })
+        .then(function (html) {
+          html = html
+            .replace(/href="style\.css"/g, 'href="style.css?v=' + v + '"')
+            .replace(/src="script\.js"/g, 'src="script.js?v=' + v + '"');
+          frame.addEventListener("load", wire);
+          frame.srcdoc = html;
+        })
+        .catch(function (err) {
+          window.__preview.errors.push("fetch: " + err);
+        });
     })();
   </script>
 </body>
